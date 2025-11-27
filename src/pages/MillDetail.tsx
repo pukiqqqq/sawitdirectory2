@@ -1,5 +1,5 @@
 import { ArrowLeft, Factory, MapPin, Calendar, Gauge } from 'lucide-react';
-import { Mill } from '../lib/supabase';
+import { Mill } from '../lib/firebase';
 
 interface MillDetailProps {
   mill: Mill;
@@ -97,13 +97,13 @@ export function MillDetail({ mill, onBack }: MillDetailProps) {
                   <div className="flex justify-between">
                     <span className="text-gray-600">Dibuat:</span>
                     <span className="text-gray-900">
-                      {new Date(mill.created_at).toLocaleDateString('id-ID')}
+                      {new Date(mill.createdAt).toLocaleDateString('id-ID')}
                     </span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-gray-600">Diperbarui:</span>
                     <span className="text-gray-900">
-                      {new Date(mill.updated_at).toLocaleDateString('id-ID')}
+                      {new Date(mill.updatedAt).toLocaleDateString('id-ID')}
                     </span>
                   </div>
                 </div>

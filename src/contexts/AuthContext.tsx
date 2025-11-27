@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
 import { User } from 'firebase/auth';
-import { auth } from '../lib/firebase';
+import { auth, isConfigured } from '../lib/firebase';
 import { signInWithEmailAndPassword, signOut as firebaseSignOut, createUserWithEmailAndPassword, onAuthStateChanged } from 'firebase/auth';
 
 interface AuthContextType {
@@ -18,6 +18,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (!isConfigured || !auth) {
+      console.warn('Firebase not configured. Auth will not be available.');
+      setLoading(false);
+      return;
+    }
+
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser ?? null);
       setLoading(false);
@@ -27,14 +33,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const signIn = async (email: string, password: string) => {
+    if (!auth) throw new Error('Firebase is not configured');
     await signInWithEmailAndPassword(auth, email, password);
   };
 
   const signUp = async (email: string, password: string) => {
+    if (!auth) throw new Error('Firebase is not configured');
     await createUserWithEmailAndPassword(auth, email, password);
   };
 
   const signOut = async () => {
+    if (!auth) throw new Error('Firebase is not configured');
     await firebaseSignOut(auth);
   };
 

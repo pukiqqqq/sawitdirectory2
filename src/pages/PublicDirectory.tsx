@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Factory, LogIn } from 'lucide-react';
-import { db, Mill } from '../lib/firebase';
+import { db, Mill, isConfigured } from '../lib/firebase';
 import { collection, query, orderBy, onSnapshot } from 'firebase/firestore';
 import { MillCard } from '../components/MillCard';
 import { SearchBar } from '../components/SearchBar';
@@ -21,6 +21,12 @@ export function PublicDirectory({ onMillClick, onLoginClick }: PublicDirectoryPr
   const [tahunOperasiFilter, setTahunOperasiFilter] = useState('');
 
   useEffect(() => {
+    if (!isConfigured || !db) {
+      console.warn('Database not configured. Mill data will not be available.');
+      setLoading(false);
+      return;
+    }
+
     const q = query(collection(db, 'mills'), orderBy('createdAt', 'desc'));
 
     const unsubscribe = onSnapshot(q, (snapshot) => {

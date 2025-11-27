@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Factory, Plus, Edit, Trash2, LogOut, X } from 'lucide-react';
-import { db, Mill } from '../lib/firebase';
+import { db, Mill, isConfigured } from '../lib/firebase';
 import { collection, query, orderBy, onSnapshot, addDoc, updateDoc, deleteDoc, doc } from 'firebase/firestore';
 import { useAuth } from '../contexts/AuthContext';
 import { MillForm } from '../components/MillForm';
@@ -14,6 +14,12 @@ export function AdminDashboard() {
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
+    if (!isConfigured || !db) {
+      console.warn('Database not configured. Mill data will not be available.');
+      setLoading(false);
+      return;
+    }
+
     const q = query(collection(db, 'mills'), orderBy('createdAt', 'desc'));
 
     const unsubscribe = onSnapshot(q, (snapshot) => {
