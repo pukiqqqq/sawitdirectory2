@@ -18,7 +18,6 @@ export function PublicDirectory({ onMillClick, onLoginClick }: PublicDirectoryPr
   const [searchQuery, setSearchQuery] = useState('');
   const [provinsiFilter, setProvinsiFilter] = useState('');
   const [kabupatenKotaFilter, setKabupatenKotaFilter] = useState('');
-  const [tahunOperasiFilter, setTahunOperasiFilter] = useState('');
 
   useEffect(() => {
     if (!isConfigured || !db) {
@@ -27,7 +26,7 @@ export function PublicDirectory({ onMillClick, onLoginClick }: PublicDirectoryPr
       return;
     }
 
-    const q = query(collection(db, 'mills'), orderBy('createdAt', 'desc'));
+    const q = query(collection(db, 'perusahaan'));
 
     const unsubscribe = onSnapshot(q, (snapshot) => {
       const millsData = snapshot.docs.map(doc => ({
@@ -46,7 +45,7 @@ export function PublicDirectory({ onMillClick, onLoginClick }: PublicDirectoryPr
 
   useEffect(() => {
     filterMills();
-  }, [mills, searchQuery, provinsiFilter, kabupatenKotaFilter, tahunOperasiFilter]);
+  }, [mills, searchQuery, provinsiFilter, kabupatenKotaFilter]);
 
   const filterMills = () => {
     let filtered = [...mills];
@@ -55,8 +54,9 @@ export function PublicDirectory({ onMillClick, onLoginClick }: PublicDirectoryPr
       const query = searchQuery.toLowerCase();
       filtered = filtered.filter(
         (mill) =>
-          mill.nama_pabrik.toLowerCase().includes(query) ||
-          mill.nama_perusahaan.toLowerCase().includes(query)
+          mill.nama_perusahaan.toLowerCase().includes(query) ||
+          mill.alamat.toLowerCase().includes(query) ||
+          mill.kontak.toLowerCase().includes(query)
       );
     }
 
@@ -68,18 +68,11 @@ export function PublicDirectory({ onMillClick, onLoginClick }: PublicDirectoryPr
       filtered = filtered.filter((mill) => mill.kabupaten_kota === kabupatenKotaFilter);
     }
 
-    if (tahunOperasiFilter) {
-      filtered = filtered.filter((mill) => mill.tahun_operasi === parseInt(tahunOperasiFilter));
-    }
-
     setFilteredMills(filtered);
   };
 
   const provinsiOptions = Array.from(new Set(mills.map((m) => m.provinsi))).sort();
   const kabupatenKotaOptions = Array.from(new Set(mills.map((m) => m.kabupaten_kota))).sort();
-  const tahunOperasiOptions = Array.from(new Set(mills.map((m) => m.tahun_operasi))).sort(
-    (a, b) => b - a
-  );
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-50 to-green-100">
@@ -115,13 +108,10 @@ export function PublicDirectory({ onMillClick, onLoginClick }: PublicDirectoryPr
           <FilterBar
             provinsi={provinsiFilter}
             kabupatenKota={kabupatenKotaFilter}
-            tahunOperasi={tahunOperasiFilter}
             onProvinsiChange={setProvinsiFilter}
             onKabupatenKotaChange={setKabupatenKotaFilter}
-            onTahunOperasiChange={setTahunOperasiFilter}
             provinsiOptions={provinsiOptions}
             kabupatenKotaOptions={kabupatenKotaOptions}
-            tahunOperasiOptions={tahunOperasiOptions}
           />
 
           <div className="bg-white rounded-lg shadow-md p-4">

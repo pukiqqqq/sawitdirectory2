@@ -1,4 +1,4 @@
-import { ArrowLeft, Factory, MapPin, Calendar, Gauge } from 'lucide-react';
+import { ArrowLeft, Factory, MapPin, Phone, Building } from 'lucide-react';
 import { Mill } from '../lib/firebase';
 
 interface MillDetailProps {
@@ -24,8 +24,8 @@ export function MillDetail({ mill, onBack }: MillDetailProps) {
               <Factory className="w-10 h-10 text-white" />
             </div>
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">{mill.nama_pabrik}</h1>
-              <p className="text-lg text-gray-600 mt-1">{mill.nama_perusahaan}</p>
+              <h1 className="text-3xl font-bold text-gray-900">{mill.nama_perusahaan}</h1>
+              <p className="text-lg text-gray-600 mt-1">{mill.kabupaten_kota}, {mill.provinsi}</p>
             </div>
           </div>
         </div>
@@ -42,71 +42,42 @@ export function MillDetail({ mill, onBack }: MillDetailProps) {
                   <MapPin className="w-6 h-6 text-green-600" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-gray-900 mb-1">Lokasi</h3>
-                  <p className="text-gray-600">{mill.kabupaten_kota}</p>
-                  <p className="text-gray-600">{mill.provinsi}</p>
+                  <h3 className="font-semibold text-gray-900 mb-1">Lokasi Kantor</h3>
+                  <p className="text-gray-600">{mill.alamat}</p>
+                  <p className="text-gray-600 text-sm mt-1">{mill.kabupaten_kota}, {mill.provinsi}</p>
                 </div>
               </div>
 
               <div className="flex items-start gap-4">
                 <div className="bg-green-100 p-3 rounded-lg">
-                  <Calendar className="w-6 h-6 text-green-600" />
+                  <Phone className="w-6 h-6 text-green-600" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-gray-900 mb-1">Tahun Operasi</h3>
-                  <p className="text-gray-600">{mill.tahun_operasi}</p>
+                  <h3 className="font-semibold text-gray-900 mb-1">Kontak Utama</h3>
+                  <p className="text-gray-600 break-words">{mill.kontak}</p>
                 </div>
               </div>
 
               <div className="flex items-start gap-4">
                 <div className="bg-green-100 p-3 rounded-lg">
-                  <Gauge className="w-6 h-6 text-green-600" />
+                  <Building className="w-6 h-6 text-green-600" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-gray-900 mb-1">Kapasitas Olah</h3>
-                  <p className="text-gray-600">{mill.kapasitas_olah} ton/jam</p>
+                  <h3 className="font-semibold text-gray-900 mb-1">Kantor Pusat</h3>
+                  <p className="text-gray-600">{mill.kantor_pusat}</p>
                 </div>
               </div>
             </div>
 
             <div className="space-y-6">
               <div className="bg-gray-50 p-6 rounded-lg">
-                <h3 className="font-semibold text-gray-900 mb-4">Koordinat GPS</h3>
-                <div className="space-y-2">
-                  <div className="flex justify-between">
-                    <span className="text-gray-600">Latitude:</span>
-                    <span className="font-mono text-gray-900">{mill.latitude}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-600">Longitude:</span>
-                    <span className="font-mono text-gray-900">{mill.longitude}</span>
-                  </div>
-                </div>
-                <p className="text-sm text-gray-500 mt-4">
-                  Koordinat ini akan digunakan untuk integrasi peta di versi mendatang
-                </p>
+                <h3 className="font-semibold text-gray-900 mb-4">Kontak Kantor Pusat</h3>
+                <p className="text-gray-600 break-words">{mill.kontak_kantor_pusat}</p>
               </div>
 
               <div className="bg-gray-50 p-6 rounded-lg">
-                <h3 className="font-semibold text-gray-900 mb-4">Informasi Sistem</h3>
-                <div className="space-y-2 text-sm">
-                  <div className="flex justify-between">
-                    <span className="text-gray-600">ID Pabrik:</span>
-                    <span className="font-mono text-gray-900 text-xs">{mill.id}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-600">Dibuat:</span>
-                    <span className="text-gray-900">
-                      {new Date(mill.createdAt).toLocaleDateString('id-ID')}
-                    </span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-600">Diperbarui:</span>
-                    <span className="text-gray-900">
-                      {new Date(mill.updatedAt).toLocaleDateString('id-ID')}
-                    </span>
-                  </div>
-                </div>
+                <h3 className="font-semibold text-gray-900 mb-4">ID Perusahaan</h3>
+                <p className="font-mono text-gray-900 text-sm break-all">{mill.id}</p>
               </div>
             </div>
           </div>

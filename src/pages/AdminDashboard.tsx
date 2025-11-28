@@ -20,7 +20,7 @@ export function AdminDashboard() {
       return;
     }
 
-    const q = query(collection(db, 'mills'), orderBy('createdAt', 'desc'));
+    const q = query(collection(db, 'perusahaan'));
 
     const unsubscribe = onSnapshot(q, (snapshot) => {
       const millsData = snapshot.docs.map(doc => ({
@@ -37,57 +37,49 @@ export function AdminDashboard() {
     return () => unsubscribe();
   }, []);
 
-  const handleCreate = async (data: Omit<Mill, 'id' | 'createdAt' | 'updatedAt' | 'createdBy'>) => {
+  const handleCreate = async (data: Omit<Mill, 'id'>) => {
     setSubmitting(true);
     try {
-      await addDoc(collection(db, 'mills'), {
-        ...data,
-        createdBy: user?.uid,
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-      });
+      await addDoc(collection(db, 'perusahaan'), data);
 
       setShowForm(false);
-      alert('Pabrik berhasil ditambahkan');
+      alert('Perusahaan berhasil ditambahkan');
     } catch (error) {
       console.error('Error creating mill:', error);
-      alert('Gagal menambahkan pabrik');
+      alert('Gagal menambahkan perusahaan');
     } finally {
       setSubmitting(false);
     }
   };
 
-  const handleUpdate = async (data: Omit<Mill, 'id' | 'createdAt' | 'updatedAt' | 'createdBy'>) => {
+  const handleUpdate = async (data: Omit<Mill, 'id'>) => {
     if (!editingMill) return;
 
     setSubmitting(true);
     try {
-      const millRef = doc(db, 'mills', editingMill.id);
-      await updateDoc(millRef, {
-        ...data,
-        updatedAt: new Date().toISOString(),
-      });
+      const millRef = doc(db, 'perusahaan', editingMill.id);
+      await updateDoc(millRef, data);
 
       setEditingMill(null);
       setShowForm(false);
-      alert('Pabrik berhasil diperbarui');
+      alert('Perusahaan berhasil diperbarui');
     } catch (error) {
       console.error('Error updating mill:', error);
-      alert('Gagal memperbarui pabrik');
+      alert('Gagal memperbarui perusahaan');
     } finally {
       setSubmitting(false);
     }
   };
 
   const handleDelete = async (id: string, name: string) => {
-    if (!confirm(`Apakah Anda yakin ingin menghapus pabrik "${name}"?`)) return;
+    if (!confirm(`Apakah Anda yakin ingin menghapus perusahaan "${name}"?`)) return;
 
     try {
-      await deleteDoc(doc(db, 'mills', id));
-      alert('Pabrik berhasil dihapus');
+      await deleteDoc(doc(db, 'perusahaan', id));
+      alert('Perusahaan berhasil dihapus');
     } catch (error) {
       console.error('Error deleting mill:', error);
-      alert('Gagal menghapus pabrik');
+      alert('Gagal menghapus perusahaan');
     }
   };
 
@@ -129,13 +121,13 @@ export function AdminDashboard() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="space-y-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-2xl font-semibold text-gray-900">Daftar Pabrik ({mills.length})</h2>
+            <h2 className="text-2xl font-semibold text-gray-900">Daftar Perusahaan ({mills.length})</h2>
             <button
               onClick={() => setShowForm(true)}
               className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
             >
               <Plus className="w-5 h-5" />
-              <span>Tambah Pabrik</span>
+              <span>Tambah Perusahaan</span>
             </button>
           </div>
 
@@ -143,7 +135,7 @@ export function AdminDashboard() {
             <div className="bg-white rounded-lg shadow-lg p-6">
               <div className="flex items-center justify-between mb-6">
                 <h3 className="text-xl font-semibold text-gray-900">
-                  {editingMill ? 'Edit Pabrik' : 'Tambah Pabrik Baru'}
+                  {editingMill ? 'Edit Perusahaan' : 'Tambah Perusahaan Baru'}
                 </h3>
                 <button
                   onClick={handleCancel}
@@ -170,8 +162,8 @@ export function AdminDashboard() {
             ) : mills.length === 0 ? (
               <div className="text-center py-12">
                 <Factory className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-                <p className="text-gray-500 text-lg">Belum ada data pabrik</p>
-                <p className="text-gray-400 text-sm mt-2">Klik tombol "Tambah Pabrik" untuk memulai</p>
+                <p className="text-gray-500 text-lg">Belum ada data perusahaan</p>
+                <p className="text-gray-400 text-sm mt-2">Klik tombol "Tambah Perusahaan" untuk memulai</p>
               </div>
             ) : (
               <div className="overflow-x-auto">
@@ -179,19 +171,16 @@ export function AdminDashboard() {
                   <thead className="bg-gray-50">
                     <tr>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                        Nama Pabrik
-                      </th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                        Perusahaan
+                        Nama Perusahaan
                       </th>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                         Lokasi
                       </th>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                        Kapasitas
+                        Kontak
                       </th>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                        Tahun
+                        Alamat
                       </th>
                       <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
                         Aksi
@@ -202,21 +191,18 @@ export function AdminDashboard() {
                     {mills.map((mill) => (
                       <tr key={mill.id} className="hover:bg-gray-50">
                         <td className="px-6 py-4 whitespace-nowrap">
-                          <div className="text-sm font-medium text-gray-900">{mill.nama_pabrik}</div>
-                        </td>
-                        <td className="px-6 py-4 whitespace-nowrap">
-                          <div className="text-sm text-gray-600">{mill.nama_perusahaan}</div>
+                          <div className="text-sm font-medium text-gray-900">{mill.nama_perusahaan}</div>
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap">
                           <div className="text-sm text-gray-600">
                             {mill.kabupaten_kota}, {mill.provinsi}
                           </div>
                         </td>
-                        <td className="px-6 py-4 whitespace-nowrap">
-                          <div className="text-sm text-gray-600">{mill.kapasitas_olah} ton/jam</div>
+                        <td className="px-6 py-4 truncate">
+                          <div className="text-sm text-gray-600">{mill.kontak}</div>
                         </td>
-                        <td className="px-6 py-4 whitespace-nowrap">
-                          <div className="text-sm text-gray-600">{mill.tahun_operasi}</div>
+                        <td className="px-6 py-4 truncate">
+                          <div className="text-sm text-gray-600">{mill.alamat}</div>
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                           <button
@@ -226,7 +212,7 @@ export function AdminDashboard() {
                             <Edit className="w-5 h-5 inline" />
                           </button>
                           <button
-                            onClick={() => handleDelete(mill.id, mill.nama_pabrik)}
+                            onClick={() => handleDelete(mill.id, mill.nama_perusahaan)}
                             className="text-red-600 hover:text-red-900"
                           >
                             <Trash2 className="w-5 h-5 inline" />

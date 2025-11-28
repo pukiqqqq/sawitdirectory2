@@ -35,15 +35,11 @@ export { auth, db, isConfigured };
 
 export interface Mill {
   id: string;
-  nama_pabrik: string;
   nama_perusahaan: string;
   provinsi: string;
   kabupaten_kota: string;
-  kapasitas_olah: number;
-  tahun_operasi: number;
-  latitude: number;
-  longitude: number;
-  createdAt: string;
-  updatedAt: string;
-  createdBy?: string;
+  alamat: string;
+  kontak: string;
+  kantor_pusat: string;
+  kontak_kantor_pusat: string;
 }

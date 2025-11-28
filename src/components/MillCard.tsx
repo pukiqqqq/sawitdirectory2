@@ -1,5 +1,5 @@
-import { Factory } from 'lucide-react';
-import { Mill } from '../lib/supabase';
+import { Factory, Phone, MapPin } from 'lucide-react';
+import { Mill } from '../lib/firebase';
 
 interface MillCardProps {
   mill: Mill;
@@ -18,22 +18,21 @@ export function MillCard({ mill, onClick }: MillCardProps) {
         </div>
         <div className="flex-1 min-w-0">
           <h3 className="text-lg font-semibold text-gray-900 mb-1 truncate">
-            {mill.nama_pabrik}
+            {mill.nama_perusahaan}
           </h3>
-          <p className="text-sm text-gray-600 mb-3">{mill.nama_perusahaan}</p>
 
-          <div className="space-y-1 text-sm">
-            <div className="flex items-center gap-2 text-gray-500">
-              <span className="font-medium">Lokasi:</span>
+          <div className="space-y-2 text-sm">
+            <div className="flex items-start gap-2 text-gray-600">
+              <MapPin className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />
               <span>{mill.kabupaten_kota}, {mill.provinsi}</span>
             </div>
-            <div className="flex items-center gap-2 text-gray-500">
-              <span className="font-medium">Kapasitas:</span>
-              <span>{mill.kapasitas_olah} ton/jam</span>
+            <div className="flex items-start gap-2 text-gray-600">
+              <MapPin className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />
+              <span className="line-clamp-2">{mill.alamat}</span>
             </div>
-            <div className="flex items-center gap-2 text-gray-500">
-              <span className="font-medium">Operasi:</span>
-              <span>{mill.tahun_operasi}</span>
+            <div className="flex items-start gap-2 text-gray-600">
+              <Phone className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />
+              <span className="line-clamp-1">{mill.kontak}</span>
             </div>
           </div>
         </div>
